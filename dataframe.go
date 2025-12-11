@@ -74,7 +74,7 @@ func NewDataFrame(reader io.Reader, fileType FileType) (*DataFrame, error) {
 
 // NewDataFrameFromPath creates a DataFrame from a file path.
 // It automatically detects the file type and handles compressed files
-// (gzip, bzip2, xz, zstd).
+// (gzip, bzip2, xz, zstd, zlib, snappy, s2, lz4).
 //
 // Supported formats: CSV, TSV, LTSV, XLSX, Parquet, and their compressed variants.
 // For XLSX files with multiple sheets, the first sheet is used.
@@ -82,6 +82,7 @@ func NewDataFrame(reader io.Reader, fileType FileType) (*DataFrame, error) {
 // Example:
 //
 //	df, err := fileframe.NewDataFrameFromPath("data.csv.gz")
+//	df, err := fileframe.NewDataFrameFromPath("data.csv.snappy")
 func NewDataFrameFromPath(path string) (*DataFrame, error) {
 	// Detect file type from path
 	fileType := fileparser.DetectFileType(path)

@@ -1071,6 +1071,91 @@ func TestNewDataFrameFromPathCompressionFormats(t *testing.T) {
 		assert.Equal(t, dfUncompressed.Len(), dfCompressed.Len())
 		assert.Equal(t, dfUncompressed.ToRecords(), dfCompressed.ToRecords())
 	})
+
+	// New compression formats: zlib, snappy, s2, lz4
+	t.Run("CSV and CSV.Z (zlib) produce identical data", func(t *testing.T) {
+		t.Parallel()
+
+		dfUncompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "sample.csv"))
+		require.NoError(t, err)
+
+		dfCompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "sample.csv.z"))
+		require.NoError(t, err)
+
+		assert.Equal(t, dfUncompressed.Columns(), dfCompressed.Columns())
+		assert.Equal(t, dfUncompressed.Len(), dfCompressed.Len())
+		assert.Equal(t, dfUncompressed.ToRecords(), dfCompressed.ToRecords())
+	})
+
+	t.Run("CSV and CSV.SNAPPY produce identical data", func(t *testing.T) {
+		t.Parallel()
+
+		dfUncompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "sample.csv"))
+		require.NoError(t, err)
+
+		dfCompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "sample.csv.snappy"))
+		require.NoError(t, err)
+
+		assert.Equal(t, dfUncompressed.Columns(), dfCompressed.Columns())
+		assert.Equal(t, dfUncompressed.Len(), dfCompressed.Len())
+		assert.Equal(t, dfUncompressed.ToRecords(), dfCompressed.ToRecords())
+	})
+
+	t.Run("CSV and CSV.S2 produce identical data", func(t *testing.T) {
+		t.Parallel()
+
+		dfUncompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "sample.csv"))
+		require.NoError(t, err)
+
+		dfCompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "sample.csv.s2"))
+		require.NoError(t, err)
+
+		assert.Equal(t, dfUncompressed.Columns(), dfCompressed.Columns())
+		assert.Equal(t, dfUncompressed.Len(), dfCompressed.Len())
+		assert.Equal(t, dfUncompressed.ToRecords(), dfCompressed.ToRecords())
+	})
+
+	t.Run("CSV and CSV.LZ4 produce identical data", func(t *testing.T) {
+		t.Parallel()
+
+		dfUncompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "sample.csv"))
+		require.NoError(t, err)
+
+		dfCompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "sample.csv.lz4"))
+		require.NoError(t, err)
+
+		assert.Equal(t, dfUncompressed.Columns(), dfCompressed.Columns())
+		assert.Equal(t, dfUncompressed.Len(), dfCompressed.Len())
+		assert.Equal(t, dfUncompressed.ToRecords(), dfCompressed.ToRecords())
+	})
+
+	t.Run("TSV and TSV.SNAPPY produce identical data", func(t *testing.T) {
+		t.Parallel()
+
+		dfUncompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "products.tsv"))
+		require.NoError(t, err)
+
+		dfCompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "products.tsv.snappy"))
+		require.NoError(t, err)
+
+		assert.Equal(t, dfUncompressed.Columns(), dfCompressed.Columns())
+		assert.Equal(t, dfUncompressed.Len(), dfCompressed.Len())
+		assert.Equal(t, dfUncompressed.ToRecords(), dfCompressed.ToRecords())
+	})
+
+	t.Run("LTSV and LTSV.LZ4 produce identical data", func(t *testing.T) {
+		t.Parallel()
+
+		dfUncompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "logs.ltsv"))
+		require.NoError(t, err)
+
+		dfCompressed, err := NewDataFrameFromPath(filepath.Join("testdata", "logs.ltsv.lz4"))
+		require.NoError(t, err)
+
+		assert.Equal(t, dfUncompressed.Columns(), dfCompressed.Columns())
+		assert.Equal(t, dfUncompressed.Len(), dfCompressed.Len())
+		assert.Equal(t, dfUncompressed.ToRecords(), dfCompressed.ToRecords())
+	})
 }
 
 // TestNewDataFrameFromPathWithOperations tests that DataFrame operations work correctly

@@ -361,7 +361,7 @@ B,25`
 //
 // Supported formats:
 //   - CSV, TSV, LTSV, XLSX, Parquet
-//   - Compressed variants: .gz, .bz2, .xz, .zst
+//   - Compressed variants: .gz, .bz2, .xz, .zst, .z, .snappy, .s2, .lz4
 //
 // Usage:
 //
@@ -373,6 +373,12 @@ B,25`
 //
 //	// Auto-detect TSV with zstd compression
 //	df, err := fileframe.NewDataFrameFromPath("data.tsv.zst")
+//
+//	// Auto-detect CSV with snappy compression
+//	df, err := fileframe.NewDataFrameFromPath("data.csv.snappy")
+//
+//	// Auto-detect TSV with lz4 compression
+//	df, err := fileframe.NewDataFrameFromPath("data.tsv.lz4")
 //
 //	// Auto-detect Excel file
 //	df, err := fileframe.NewDataFrameFromPath("spreadsheet.xlsx")
@@ -396,10 +402,14 @@ func Example_fileFormats() {
 
 	// For file-based operations with compression, use NewDataFrameFromPath:
 	//
-	//   df, err := fileframe.NewDataFrameFromPath("logs.csv.gz")    // gzip
-	//   df, err := fileframe.NewDataFrameFromPath("data.tsv.bz2")   // bzip2
-	//   df, err := fileframe.NewDataFrameFromPath("export.csv.xz")  // xz
-	//   df, err := fileframe.NewDataFrameFromPath("archive.csv.zst") // zstd
+	//   df, err := fileframe.NewDataFrameFromPath("logs.csv.gz")      // gzip
+	//   df, err := fileframe.NewDataFrameFromPath("data.tsv.bz2")     // bzip2
+	//   df, err := fileframe.NewDataFrameFromPath("export.csv.xz")    // xz
+	//   df, err := fileframe.NewDataFrameFromPath("archive.csv.zst")  // zstd
+	//   df, err := fileframe.NewDataFrameFromPath("data.csv.z")       // zlib
+	//   df, err := fileframe.NewDataFrameFromPath("data.csv.snappy")  // snappy
+	//   df, err := fileframe.NewDataFrameFromPath("data.csv.s2")      // s2
+	//   df, err := fileframe.NewDataFrameFromPath("data.csv.lz4")     // lz4
 
 	// Output:
 	// TSV columns: [name age city], rows: 2

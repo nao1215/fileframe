@@ -3,7 +3,7 @@ module github.com/nao1215/fileframe
 go 1.24.0
 
 require (
-	github.com/nao1215/fileparser v0.1.0
+	github.com/nao1215/fileparser v0.2.0
 	github.com/stretchr/testify v1.11.1
 )
 

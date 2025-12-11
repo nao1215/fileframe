@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0] - 2025-12-11
+
+### Added
+
+- **New Compression Formats**: Added support for 4 new compression formats via fileparser v0.2.0
+  - zlib (.z) - Standard DEFLATE compression
+  - snappy (.snappy) - Google's high-speed compression
+  - s2 (.s2) - Improved Snappy extension, faster
+  - lz4 (.lz4) - Extremely fast compression
+- **New FileType Constants**: Added 20 new FileType aliases for new compression format combinations
+  - CSV: `CSVZLIB`, `CSVSNAPPY`, `CSVS2`, `CSVLZ4`
+  - TSV: `TSVZLIB`, `TSVSNAPPY`, `TSVS2`, `TSVLZ4`
+  - LTSV: `LTSVZLIB`, `LTSVSNAPPY`, `LTSVS2`, `LTSVLZ4`
+  - Parquet: `ParquetZLIB`, `ParquetSNAPPY`, `ParquetS2`, `ParquetLZ4`
+  - XLSX: `XLSXZLIB`, `XLSXSNAPPY`, `XLSXS2`, `XLSXLZ4`
+- **Integration Tests**: Added comprehensive tests for new compression formats (CSV, TSV, LTSV)
+
+### Changed
+
+- **Dependency Update**: Updated to fileparser v0.2.0 for new compression format support
+
 ## [0.2.0] - 2025-12-11
 
 ### Changed
@@ -88,5 +109,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Immediate execution (no lazy evaluation)
 - Explicit error handling (no silent failures)
 
+[0.3.0]: https://github.com/nao1215/fileframe/releases/tag/v0.3.0
 [0.2.0]: https://github.com/nao1215/fileframe/releases/tag/v0.2.0
 [0.1.0]: https://github.com/nao1215/fileframe/releases/tag/v0.1.0
