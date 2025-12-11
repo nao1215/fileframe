@@ -13,7 +13,7 @@
 
 - Immutable operations - All methods return new DataFrames, never modify the original
 - Multiple file formats - CSV, TSV, LTSV, Parquet, XLSX
-- Compression support - gzip, bzip2, xz, zstd
+- Compression support - gzip, bzip2, xz, zstd, zlib, snappy, s2, lz4
 
 ## Installation
 
@@ -317,11 +317,24 @@ func main() {
 
 | Format | Read | Write | Compression |
 |--------|------|-------|-------------|
-| CSV | Yes | Yes | gzip, bzip2, xz, zstd |
-| TSV | Yes | Yes | gzip, bzip2, xz, zstd |
-| LTSV | Yes | - | gzip, bzip2, xz, zstd |
-| Parquet | Yes | - | gzip, bzip2, xz, zstd |
-| XLSX | Yes | - | gzip, bzip2, xz, zstd |
+| CSV | Yes | Yes | gzip, bzip2, xz, zstd, zlib, snappy, s2, lz4 |
+| TSV | Yes | Yes | gzip, bzip2, xz, zstd, zlib, snappy, s2, lz4 |
+| LTSV | Yes | - | gzip, bzip2, xz, zstd, zlib, snappy, s2, lz4 |
+| Parquet | Yes | - | gzip, bzip2, xz, zstd, zlib, snappy, s2, lz4 |
+| XLSX | Yes | - | gzip, bzip2, xz, zstd, zlib, snappy, s2, lz4 |
+
+### Supported Compression Formats
+
+| Format | Extension | Library | Notes |
+|--------|-----------|---------|-------|
+| gzip | `.gz` | compress/gzip | Standard library |
+| bzip2 | `.bz2` | compress/bzip2 | Standard library |
+| xz | `.xz` | github.com/ulikunitz/xz | Pure Go |
+| zstd | `.zst` | github.com/klauspost/compress/zstd | Pure Go, high performance |
+| zlib | `.z` | compress/zlib | Standard library |
+| snappy | `.snappy` | github.com/klauspost/compress/snappy | Pure Go, high performance |
+| s2 | `.s2` | github.com/klauspost/compress/s2 | Snappy-compatible, faster |
+| lz4 | `.lz4` | github.com/pierrec/lz4/v4 | Pure Go |
 
 ## Performance
 
