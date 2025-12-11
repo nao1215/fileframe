@@ -7,12 +7,12 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
 
-	"github.com/nao1215/filesql"
-	"github.com/nao1215/filesql/parser"
+	"github.com/nao1215/fileparser"
 )
 
 // DataFrame is a simple representation of tabular data.
@@ -45,8 +45,8 @@ func NewDataFrame(reader io.Reader, fileType FileType) (*DataFrame, error) {
 		return nil, errors.New("reader cannot be nil")
 	}
 
-	// Use parser package directly for lightweight parsing
-	result, err := parser.Parse(reader, toParserFileType(fileType))
+	// Use fileparser package directly for lightweight parsing
+	result, err := fileparser.Parse(reader, fileType)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse: %w", err)
 	}
@@ -84,24 +84,20 @@ func NewDataFrame(reader io.Reader, fileType FileType) (*DataFrame, error) {
 //	df, err := fileframe.NewDataFrameFromPath("data.csv.gz")
 func NewDataFrameFromPath(path string) (*DataFrame, error) {
 	// Detect file type from path
-	fileType := parser.DetectFileType(path)
-	if fileType == parser.Unsupported {
+	fileType := fileparser.DetectFileType(path)
+	if fileType == fileparser.Unsupported {
 		return nil, fmt.Errorf("unsupported file type: %s", path)
 	}
 
-	// Open file with decompression handling
-	factory := filesql.NewCompressionFactory()
-	reader, cleanup, err := factory.CreateReaderForFile(path)
+	// Open file for parsing
+	file, err := os.Open(filepath.Clean(path))
 	if err != nil {
 		return nil, fmt.Errorf("failed to open file: %w", err)
 	}
-	if cleanup != nil {
-		defer func() { _ = cleanup() }()
-	}
+	defer file.Close()
 
-	// Use parser package directly for lightweight parsing
-	// Pass base file type since CreateReaderForFile already handles decompression
-	result, err := parser.Parse(reader, parser.BaseFileType(fileType))
+	// Use fileparser package directly for parsing (handles decompression internally)
+	result, err := fileparser.Parse(file, fileType)
 	if err != nil {
 		return nil, fmt.Errorf("failed to parse: %w", err)
 	}
@@ -128,9 +124,9 @@ func NewDataFrameFromPath(path string) (*DataFrame, error) {
 }
 
 // convertStringValue converts a string value to the appropriate Go type based on ColumnType.
-func convertStringValue(s string, ct parser.ColumnType) any {
+func convertStringValue(s string, ct fileparser.ColumnType) any {
 	switch ct {
-	case parser.TypeInteger:
+	case fileparser.TypeInteger:
 		if s == "" {
 			return s
 		}
@@ -138,7 +134,7 @@ func convertStringValue(s string, ct parser.ColumnType) any {
 			return i
 		}
 		return s
-	case parser.TypeReal:
+	case fileparser.TypeReal:
 		if s == "" {
 			return s
 		}

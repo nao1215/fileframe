@@ -3,8 +3,7 @@ package fileframe
 import (
 	"testing"
 
-	"github.com/nao1215/filesql"
-	"github.com/nao1215/filesql/parser"
+	"github.com/nao1215/fileparser"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -83,60 +82,6 @@ func TestBaseTypeUnsupported(t *testing.T) {
 	// Test with an invalid FileType value
 	result := baseType(FileType(999))
 
-	// Should return FileTypeUnsupported from filesql
-	assert.Equal(t, filesql.FileTypeUnsupported, result)
-}
-
-func TestToParserFileType(t *testing.T) {
-	t.Parallel()
-
-	testCases := []struct {
-		name     string
-		fileType FileType
-		expected parser.FileType
-	}{
-		{"CSV", CSV, parser.CSV},
-		{"TSV", TSV, parser.TSV},
-		{"LTSV", LTSV, parser.LTSV},
-		{"Parquet", Parquet, parser.Parquet},
-		{"XLSX", XLSX, parser.XLSX},
-		{"CSVGZ", CSVGZ, parser.CSVGZ},
-		{"CSVBZ2", CSVBZ2, parser.CSVBZ2},
-		{"CSVXZ", CSVXZ, parser.CSVXZ},
-		{"CSVZSTD", CSVZSTD, parser.CSVZSTD},
-		{"TSVGZ", TSVGZ, parser.TSVGZ},
-		{"TSVBZ2", TSVBZ2, parser.TSVBZ2},
-		{"TSVXZ", TSVXZ, parser.TSVXZ},
-		{"TSVZSTD", TSVZSTD, parser.TSVZSTD},
-		{"LTSVGZ", LTSVGZ, parser.LTSVGZ},
-		{"LTSVBZ2", LTSVBZ2, parser.LTSVBZ2},
-		{"LTSVXZ", LTSVXZ, parser.LTSVXZ},
-		{"LTSVZSTD", LTSVZSTD, parser.LTSVZSTD},
-		{"ParquetGZ", ParquetGZ, parser.ParquetGZ},
-		{"ParquetBZ2", ParquetBZ2, parser.ParquetBZ2},
-		{"ParquetXZ", ParquetXZ, parser.ParquetXZ},
-		{"ParquetZSTD", ParquetZSTD, parser.ParquetZSTD},
-		{"XLSXGZ", XLSXGZ, parser.XLSXGZ},
-		{"XLSXBZ2", XLSXBZ2, parser.XLSXBZ2},
-		{"XLSXXZ", XLSXXZ, parser.XLSXXZ},
-		{"XLSXZSTD", XLSXZSTD, parser.XLSXZSTD},
-	}
-
-	for _, tc := range testCases {
-		t.Run(tc.name, func(t *testing.T) {
-			t.Parallel()
-
-			result := toParserFileType(tc.fileType)
-
-			assert.Equal(t, tc.expected, result)
-		})
-	}
-}
-
-func TestToParserFileTypeUnsupported(t *testing.T) {
-	t.Parallel()
-
-	result := toParserFileType(FileType(999))
-
-	assert.Equal(t, parser.Unsupported, result)
+	// Should return Unsupported from fileparser
+	assert.Equal(t, fileparser.Unsupported, result)
 }
