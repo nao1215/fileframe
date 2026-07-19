@@ -7,6 +7,9 @@
 
 ![logo](./doc/images/fileframe-logo-small.png)
 
+>[!IMPORTANT]
+> This repository has been merged into [nao1215/filesql](https://github.com/nao1215/filesql) to simplify repository management.
+
 **fileframe** is a lightweight, immutable DataFrame library for Go. It provides intuitive data manipulation without the complexity of pandas-like APIs.
 
 ## Features
